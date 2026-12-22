@@ -55,7 +55,7 @@ To install this package first unpack it inside some GAP root directory
 in the subdirectory <F>pkg</F> (see 
 <Ref Sect="Installing a GAP Package" BookName="Reference"/>). Then
 the <Package>EDIM</Package> package can already be loaded and used.
-But we strongly recommend to compile a kernel function as well during
+But we strongly recommend compiling a kernel function as well during
 installation, otherwise 
 the function    <Ref Func="ElementaryDivisorsPPartRkExpSmall"/> 
 will not be available.<P/>
@@ -153,7 +153,7 @@ applicable  when <M><A>p</A>^{{<A>exp</A>+1}}  &lt; 2^{{b-4}}</M>  and
 in a  32-bit version of &GAP;  and <M>b=64</M> in a  64-bit version of
 &GAP;.<P/>
 
-This last form  of the  function was  already  succesfully applied  to
+This last form  of the  function was  already  successfully applied  to
 dense matrices of rank up to <M>11000</M>.<P/>
 
 Note that you have to compile a  file (see <Ref Sect="Sect-Install"/>)
@@ -187,8 +187,8 @@ number   of nonzero  elementary   divisors of   <A>A</A>  divisible by
 <M><A>p</A>^i</M>. <P/>
 
 An upper bound <A>d</A> for the highest power of <A>p</A> appearing in
-an  elementary  divisor of  <A>A</A> must be   given. Smaller <A>d</A>
-improve the performance of the algorithm considerably.<P/>
+an  elementary  divisor of  <A>A</A> must be   given. A smaller <A>d</A>
+improves the performance of the algorithm considerably.<P/>
 
 This is an implementation of  the modular algorithm described in <Cite
 Key="HS79"/>. <P/>
@@ -327,7 +327,7 @@ integer matrix <A>A</A>.<P/>
   
 Here we  start with computing the biggest  elementary divisor via <Ref
 Func="ExponentSquareIntMatFullRank"/>.   If   it runs   into a problem
-because  <A>A</A> is  singular modulo  a choosen  prime (it  starts by
+because  <A>A</A> is  singular modulo  a chosen  prime (it  starts by
 default with 251) then the prime is automatically replaced by the next
 one.<P/>
 
@@ -407,7 +407,7 @@ true
 
 The <Package>EDIM</Package>-mini package also contains implementations
 of an extended  Gcd-algorithm  for integers  and  a Hermite and  Smith
-normal form algorithm  for integer matrices using  LLL-techiques. They
+normal form algorithm  for integer matrices using  LLL-techniques. They
 are well described in the paper <Cite Key="HMM98"/> by Havas, Majewski
 and Matthews.<P/>
 
@@ -555,7 +555,7 @@ is the identity matrix.<P/>
 
 It returns <K>fail</K>  if the inverse modulo <A>p</A> does not exist.
 
-This function is particularly fast for primes smaller 256.
+This function is particularly fast for primes smaller than 256.
 </Description>
 </ManSection>
 
@@ -598,7 +598,7 @@ the number is not completely factored.<P/>
 
 <Description>
 This function returns the rank  of  an integer matrix <A>A</A>  modulo
-<A>p</A>. Here <A>p</A> must not necessarily be  a prime. If it is not
+<A>p</A>. Here <A>p</A> need not necessarily be  a prime. If it is not
 and  this function   returns an  integer, then   this is   the rank of
 <A>A</A> for all prime divisors of <A>p</A>.<P/>
 
@@ -713,7 +713,7 @@ becomes constant (<M>=y</M>).<P/>
 <Subsection Label="Ssect-rankintmat">
 <Heading>Rank of Integer Matrix</Heading>
 
-The following strategy has shown to  be useful in proving that some very
+The following strategy has proven to  be useful in proving that some very
 big integer matrix is not invertible.<P/>
 
 <List>
@@ -721,18 +721,18 @@ big integer matrix is not invertible.<P/>
 Func="RankMod"/>. </Item>
 <Item>If the  rank seems  less than  the number of  rows choose  a prime
 <M>p</M>, a  collection of  lines which  is linearly  independent modulo
-<M>p</M>, and another line linearly  dependend on these. Guess that this
-last line is  also linearly dependend on the chosen  collection over the
+<M>p</M>, and another line linearly  dependent on these. Guess that this
+last line is  also linearly dependent on the chosen  collection over the
 rational numbers (maybe check modulo several small primes).</Item>
 <Item>Find columns of  the collection of lines which  give an invertible
 matrix modulo some prime.</Item>
 <Item>Then use <Ref  Func="RationalSolutionIntMat"/> with the invertible
-submatrix and  corresponding entries  of the  linearly dependend  row to
+submatrix and  corresponding entries  of the  linearly dependent  row to
 prove this.</Item>
 </List>
 
 Guessing  the rank  of a  matrix from  the rank  modulo several  primes,
-chosing a  maximal set  of lines which  are linearly  independent modulo
+choosing a  maximal set  of lines which  are linearly  independent modulo
 some  primes, and  using <Ref  Func="RationalSolutionIntMat"/> with  the
 remaining lines,  one may  also find  the exact rank  of a  huge integer
 matrix. <P/>
